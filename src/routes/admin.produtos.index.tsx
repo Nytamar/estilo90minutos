@@ -1,13 +1,14 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, Plus, Trash2, Upload } from "lucide-react";
+import { Download, Instagram, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { productsQuery, totalStock } from "@/lib/catalog";
+import { productsQuery, totalStock, type Product } from "@/lib/catalog";
 import { formatPrice, slugify } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { InstagramPostDialog } from "@/components/admin/InstagramPostDialog";
 
 export const Route = createFileRoute("/admin/produtos/")({
   component: AdminProdutos,
@@ -32,6 +33,7 @@ function AdminProdutos() {
   const qc = useQueryClient();
   const { data: products = [], isLoading } = useQuery(productsQuery(false));
   const [filter, setFilter] = useState("");
+  const [igProduct, setIgProduct] = useState<Product | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const remove = useMutation({
@@ -202,7 +204,16 @@ function AdminProdutos() {
                     <span className="text-muted-foreground">Inativo</span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="whitespace-nowrap px-4 py-3 text-right">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label="Gerar post para o Instagram"
+                    title="Gerar post para o Instagram"
+                    onClick={() => setIgProduct(p)}
+                  >
+                    <Instagram className="h-4 w-4" />
+                  </Button>
                   <Button
                     size="icon"
                     variant="ghost"
@@ -219,6 +230,8 @@ function AdminProdutos() {
           </tbody>
         </table>
       </div>
+
+      <InstagramPostDialog product={igProduct} onClose={() => setIgProduct(null)} />
 
       <p className="text-xs text-muted-foreground">
         CSV aceito: colunas <code>code,name,price,sale_price,description,image,stock_P,stock_M,stock_G,stock_GG</code>
