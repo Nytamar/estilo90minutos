@@ -62,7 +62,7 @@ export function InstagramPostDialog({
     };
   }, [product, postData]);
 
-  const fileName = product ? `${product.slug}-instagram.png` : "post-instagram.png";
+  const fileName = product ? `${product.slug}-story.png` : "story-instagram.png";
   const canShareFile = useMemo(() => {
     if (!blob || typeof navigator === "undefined" || !navigator.canShare) return false;
     return navigator.canShare({ files: [new File([blob], fileName, { type: "image/png" })] });
@@ -107,11 +107,11 @@ export function InstagramPostDialog({
     <Dialog open={product != null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Post para o Instagram</DialogTitle>
+          <DialogTitle>Story para o Instagram</DialogTitle>
         </DialogHeader>
-        <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-secondary">
+        <div className="mx-auto aspect-[9/16] h-[58vh] max-w-full overflow-hidden rounded-lg bg-secondary">
           {previewUrl ? (
-            <img src={previewUrl} alt="Prévia do post" className="h-full w-full object-contain" />
+            <img src={previewUrl} alt="Prévia do story" className="h-full w-full object-contain" />
           ) : (
             <div className="flex h-full items-center justify-center p-4 text-center text-sm text-muted-foreground">
               {error ?? "Gerando a arte..."}
